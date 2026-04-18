@@ -1,7 +1,7 @@
 {
-  "name": "koala-clash",
+  "name": "cinereus-vpn",
   "version": "1.1.0",
-  "description": "Koala Clash",
+  "description": "Cinereus VPN",
   "main": "./out/main/index.js",
   "author": "xishang0128, co-author: coolcoala",
   "homepage": "https://github.com/coolcoala/koala-clash",
@@ -35,6 +35,7 @@
     "clsx": "^2.1.1",
     "cmdk": "^1.1.1",
     "crypto-js": "^4.2.0",
+    "date-fns": "^4.1.0",
     "dayjs": "^1.11.19",
     "file-icon": "^6.0.0",
     "file-icon-info": "^1.1.1",

@@ -12,6 +12,7 @@ import Resources from '@renderer/pages/resources'
 import DNS from '@renderer/pages/dns'
 import Sniffer from '@renderer/pages/sniffer'
 import Home from '@renderer/pages/home'
+import AutoSwitch from '@renderer/pages/autoSwitch'
 const routes = [
   {
     path: '/mihomo',
@@ -56,6 +57,10 @@ const routes = [
   {
     path: '/profiles',
     element: <Profiles />
+  },
+  {
+    path: '/auto-switch',
+    element: <AutoSwitch />
   },
   {
     path: '/settings',

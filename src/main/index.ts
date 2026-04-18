@@ -19,6 +19,7 @@ import { exePath, taskDir } from './utils/dirs'
 import { showFloatingWindow } from './resolve/floatingWindow'
 import { getAppConfigSync } from './config/app'
 import { t } from './utils/i18n'
+import { autoSwitchMonitor } from './monitor'
 
 
 let quitTimeout: NodeJS.Timeout | null = null
@@ -144,7 +145,10 @@ if (syncConfig.disableGPU) {
 function getDeepLinkFromArgs(argv: string[]): string | undefined {
   return argv.find(
     (arg) =>
-      arg.startsWith('clash://') || arg.startsWith('mihomo://') || arg.startsWith('koala-clash://')
+      arg.startsWith('clash://') ||
+      arg.startsWith('mihomo://') ||
+      arg.startsWith('cinereus-vpn://') ||
+      arg.startsWith('koala-clash://')
   )
 }
 
@@ -246,6 +250,7 @@ app.on('before-quit', async (e) => {
         clearTimeout(quitTimeout)
         quitTimeout = null
       }
+      await autoSwitchMonitor.stop()
       triggerSysProxy(false, false)
       await stopCore()
       app.exit()
@@ -256,6 +261,7 @@ app.on('before-quit', async (e) => {
       clearTimeout(quitTimeout)
       quitTimeout = null
     }
+    await autoSwitchMonitor.stop()
     triggerSysProxy(false, false)
     await stopCore()
     app.exit()
@@ -267,6 +273,7 @@ powerMonitor.on('shutdown', async () => {
     clearTimeout(quitTimeout)
     quitTimeout = null
   }
+  await autoSwitchMonitor.stop()
   triggerSysProxy(false, false)
   await stopCore()
   app.exit()
@@ -277,7 +284,7 @@ powerMonitor.on('shutdown', async () => {
 // Some APIs can only be used after this event occurs.
 app.whenReady().then(async () => {
   // Set app user model id for windows
-  electronApp.setAppUserModelId('koala-clash.app')
+  electronApp.setAppUserModelId('cinereus-vpn.app')
   try {
     await initPromise
   } catch (e) {
@@ -312,6 +319,17 @@ app.whenReady().then(async () => {
       const [startPromise] = await startCore()
       startPromise.then(async () => {
         await initProfileUpdater()
+        // Инициализируем и запускаем Auto-Switch Monitor
+        try {
+          await autoSwitchMonitor.initialize()
+          const config = await autoSwitchMonitor.getConfig()
+          if (config?.enabled) {
+            await autoSwitchMonitor.start()
+            console.log('[AutoSwitch] Monitor started automatically')
+          }
+        } catch (error) {
+          console.error('[AutoSwitch] Failed to start monitor:', error)
+        }
       })
       coreStarted = true
     } catch (e) {
@@ -353,6 +371,7 @@ async function handleDeepLink(url: string): Promise<void> {
   if (
     !url.startsWith('clash://') &&
     !url.startsWith('mihomo://') &&
+    !url.startsWith('cinereus-vpn://') &&
     !url.startsWith('koala-clash://')
   )
     return
@@ -486,7 +505,7 @@ export async function createWindow(appConfig?: AppConfig): Promise<void> {
       titleBarStyle: useWindowFrame ? 'default' : 'hidden',
       titleBarOverlay: false,
       autoHideMenuBar: true,
-      ...(process.platform === 'linux' ? { icon: icon } : {}),
+      ...(process.platform !== 'darwin' ? { icon: icon } : {}),
       webPreferences: {
         preload: join(__dirname, '../preload/index.js'),
         spellcheck: false,

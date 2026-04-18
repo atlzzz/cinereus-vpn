@@ -185,6 +185,9 @@ function initDeeplink(): void {
     if (process.argv.length >= 2) {
       app.setAsDefaultProtocolClient('clash', process.execPath, [path.resolve(process.argv[1])])
       app.setAsDefaultProtocolClient('mihomo', process.execPath, [path.resolve(process.argv[1])])
+      app.setAsDefaultProtocolClient('cinereus-vpn', process.execPath, [
+        path.resolve(process.argv[1])
+      ])
       app.setAsDefaultProtocolClient('koala-clash', process.execPath, [
         path.resolve(process.argv[1])
       ])
@@ -192,6 +195,7 @@ function initDeeplink(): void {
   } else {
     app.setAsDefaultProtocolClient('clash')
     app.setAsDefaultProtocolClient('mihomo')
+    app.setAsDefaultProtocolClient('cinereus-vpn')
     app.setAsDefaultProtocolClient('koala-clash')
   }
 }

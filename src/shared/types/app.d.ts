@@ -103,6 +103,7 @@ interface AppConfig {
   displayAppName?: boolean
   disableGPU: boolean
   mainSwitchMode?: 'tun' | 'sysproxy'
+  autoSwitchConfig?: string
 }
 
 interface ProfileConfig {

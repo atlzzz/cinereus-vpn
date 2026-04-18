@@ -15,15 +15,15 @@ export async function createApplicationMenu(): Promise<void> {
 
   const template: Electron.MenuItemConstructorOptions[] = [
     {
-      label: 'Koala Clash',
+      label: 'Cinereus VPN',
       submenu: [
         {
-          label: t('menu.about') + ' ' + 'Koala Clash',
+          label: t('menu.about') + ' ' + 'Cinereus VPN',
           role: 'about'
         },
         { type: 'separator' },
         {
-          label: t('menu.hide') + ' ' + 'Koala Clash',
+          label: t('menu.hide') + ' ' + 'Cinereus VPN',
           accelerator: 'Command+H',
           role: 'hide'
         },
@@ -188,7 +188,7 @@ export async function createApplicationMenu(): Promise<void> {
             dialog.showMessageBox(mainWindow!, {
               type: 'info',
               title: t('menu.aboutApp'),
-              message: 'Koala Clash',
+              message: 'Cinereus VPN',
               detail: `${t('menu.version')}：${app.getVersion()}\n${t('menu.electronProxyTool')}`,
               buttons: [t('menu.ok')]
             })

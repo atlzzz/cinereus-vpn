@@ -89,6 +89,7 @@ export default {
     rules: 'Rules',
     connection: 'Connections',
     logs: 'Logs',
+    autoSwitch: 'Auto-Switch',
     domainSniffing: 'Domain Sniffing',
     coreSettings: 'Core Settings',
     systemProxy: 'System Proxy',
@@ -398,7 +399,7 @@ export default {
     pleaseConfirm: 'Please Confirm',
     confirmDelete: 'Confirm Delete',
     confirmImportProfile: 'Confirm import subscription config?',
-    confirmQuit: 'Are you sure you want to quit Koala Clash?',
+    confirmQuit: 'Are you sure you want to quit Cinereus VPN?',
     quitWarning: 'Proxy functionality will stop working after quitting',
     quickQuitHint: 'Double press or long press',
     canQuitDirectly: 'to quit directly',
@@ -631,7 +632,7 @@ export default {
       registerTaskSchedule: 'Register Task Schedule'
     },
     serviceModal: {
-      title: 'Koala Clash Service Management',
+      title: 'Cinereus VPN Service Management',
       serviceStatus: 'Service Status',
       connectionStatus: 'Connection Status',
       checking: 'Checking',
@@ -937,7 +938,7 @@ export default {
     sidebarHomeDesc: 'Click the Home icon in the sidebar to return and finish the tutorial.',
     supportTitle: 'Support',
     supportDesc: 'Click here to contact your provider support.',
-    welcome: 'Welcome to Koala Clash',
+    welcome: 'Welcome to Cinereus VPN',
     welcomeDesc:
       'This is an interactive tutorial to help you quickly get familiar with this app. Click "Next" to continue.',
     navbar: 'Navigation Bar',

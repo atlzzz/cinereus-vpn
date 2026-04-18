@@ -1,5 +1,5 @@
-appId: com.koala-clash
-productName: Koala Clash
+appId: com.cinereus.vpn
+productName: Cinereus VPN
 directories:
   buildResources: build
 files:
@@ -19,17 +19,21 @@ extraResources:
   - from: './extra/'
     to: ''
 protocols:
-  name: 'Koala Clash URI Scheme'
+  name: 'Cinereus VPN URI Scheme'
   schemes:
     - 'clash'
     - 'mihomo'
+    - 'cinereus-vpn'
     - 'koala-clash'
 win:
+  icon: build/icon.ico
   target:
     - nsis
     - 7z
   artifactName: ${productName}_${arch}-portable.${ext}
 nsis:
+  installerIcon: build/installerIcon.ico
+  uninstallerIcon: build/installerIcon.ico
   artifactName: ${productName}_${arch}-setup.${ext}
   uninstallDisplayName: ${productName}
   allowToChangeInstallationDirectory: true
@@ -59,8 +63,8 @@ pkg:
 linux:
   desktop:
     entry:
-      Name: Koala Clash
-      MimeType: 'x-scheme-handler/clash;x-scheme-handler/mihomo;x-scheme-handler/koala-clash'
+      Name: Cinereus VPN
+      MimeType: 'x-scheme-handler/clash;x-scheme-handler/mihomo;x-scheme-handler/cinereus-vpn;x-scheme-handler/koala-clash'
   target:
     - deb
     - rpm

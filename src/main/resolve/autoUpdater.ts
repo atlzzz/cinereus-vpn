@@ -42,19 +42,20 @@ export async function downloadAndInstallUpdate(version: string): Promise<void> {
   const { 'mixed-port': mixedPort = 7897 } = await getControledMihomoConfig()
   const releaseTag = version
   const baseUrl = `https://github.com/coolcoala/koala-clash/releases/download/${releaseTag}/`
-  const fileMap = {
-    'win32-x64': `Koala.Clash_x64-setup.exe`,
-    'win32-arm64': `Koala.Clash_arm64-setup.exe`,
-    'darwin-x64': `Koala.Clash_x64.pkg`,
-    'darwin-arm64': `Koala.Clash_arm64.pkg`
+  const fileMap: Record<string, string[]> = {
+    'win32-x64': ['Cinereus.VPN_x64-setup.exe', 'Koala.Clash_x64-setup.exe'],
+    'win32-arm64': ['Cinereus.VPN_arm64-setup.exe', 'Koala.Clash_arm64-setup.exe'],
+    'darwin-x64': ['Cinereus.VPN_x64.pkg', 'Koala.Clash_x64.pkg'],
+    'darwin-arm64': ['Cinereus.VPN_arm64.pkg', 'Koala.Clash_arm64.pkg']
   }
-  let file = fileMap[`${process.platform}-${process.arch}`]
-  if (isPortable()) {
-    file = file.replace('-setup.exe', '-portable.7z')
-  }
-  if (!file) {
+  const fileCandidates = fileMap[`${process.platform}-${process.arch}`]
+  if (!fileCandidates) {
     throw new Error(t('error.autoUpdateNotSupported'))
   }
+  const normalizedCandidates = isPortable()
+    ? fileCandidates.map((name) => name.replace('-setup.exe', '-portable.7z'))
+    : fileCandidates
+  let file = normalizedCandidates[0]
   downloadCancelToken = axios.CancelToken.source()
 
   const apiUrl = `https://api.github.com/repos/coolcoala/koala-clash/releases/tags/${releaseTag}`
@@ -78,10 +79,11 @@ export async function downloadAndInstallUpdate(version: string): Promise<void> {
 
     const releaseRes = await axios.get(apiUrl, apiRequestConfig)
     const assets: Array<{ name: string; digest?: string }> = releaseRes.data.assets || []
-    const matchedAsset = assets.find((a) => a.name === file)
+    const matchedAsset = assets.find((a) => normalizedCandidates.includes(a.name))
     if (!matchedAsset || !matchedAsset.digest) {
-      throw new Error(`${t('error.sha256NotFound')}: "${file}"`)
+      throw new Error(`${t('error.sha256NotFound')}: "${normalizedCandidates.join(', ')}"`)
     }
+    file = matchedAsset.name
     const expectedHash = matchedAsset.digest.split(':')[1].toLowerCase()
 
     if (!existsSync(path.join(dataDir(), file))) {

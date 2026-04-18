@@ -26,7 +26,16 @@ export const defaultConfig: AppConfig = {
   proxyDisplayLayout: 'double',
   groupDisplayLayout: 'double',
   autoLightweightMode: 'core',
-  mainSwitchMode: 'tun'
+  mainSwitchMode: 'tun',
+  autoSwitchConfig: JSON.stringify({
+    enabled: false,
+    checkInterval: 30,
+    healthCheckTimeout: 5000,
+    failureThreshold: 3,
+    packetLossThreshold: 5,
+    responseTimeThreshold: 3000,
+    rules: []
+  })
 }
 
 export const defaultControledMihomoConfig: Partial<MihomoConfig> = {

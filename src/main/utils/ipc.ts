@@ -21,6 +21,7 @@ import {
   patchMihomoConfig,
   restartMihomoConnections
 } from '../core/mihomoApi'
+import { autoSwitchMonitor } from '../monitor/monitor'
 import { checkAutoRun, disableAutoRun, enableAutoRun } from '../sys/autoRun'
 import {
   getAppConfig,
@@ -281,7 +282,7 @@ export function registerIpcMainHandlers(): void {
   ipcMain.handle('applyTheme', (_e, theme) => ipcErrorWrapper(applyTheme)(theme))
   ipcMain.handle('copyEnv', (_e, type) => ipcErrorWrapper(copyEnv)(type))
   ipcMain.handle('alert', (_e, msg) => {
-    showError('Koala Clash', msg)
+    showError('Cinereus VPN', msg)
   })
   ipcMain.handle('resetAppConfig', resetAppConfig)
   ipcMain.handle('relaunchApp', () => {
@@ -333,4 +334,24 @@ export function registerIpcMainHandlers(): void {
     setNotQuitDialog()
     app.quit()
   })
+
+  // Auto-Switch Monitor IPC handlers
+  ipcMain.handle('autoSwitchGetConfig', () => ipcErrorWrapper(() => autoSwitchMonitor.getConfig())())
+  ipcMain.handle('autoSwitchUpdateConfig', (_e, config) =>
+    ipcErrorWrapper((cfg) => autoSwitchMonitor.updateConfig(cfg))(config)
+  )
+  ipcMain.handle('autoSwitchAddRule', (_e, rule) =>
+    ipcErrorWrapper((r) => autoSwitchMonitor.addRule(r))(rule)
+  )
+  ipcMain.handle('autoSwitchUpdateRule', (_e, ruleId, updates) =>
+    ipcErrorWrapper((id, upd) => autoSwitchMonitor.updateRule(id, upd))(ruleId, updates)
+  )
+  ipcMain.handle('autoSwitchDeleteRule', (_e, ruleId) =>
+    ipcErrorWrapper((id) => autoSwitchMonitor.deleteRule(id))(ruleId)
+  )
+  ipcMain.handle('autoSwitchGetState', () => {
+    return autoSwitchMonitor.getState()
+  })
+  ipcMain.handle('autoSwitchStart', () => ipcErrorWrapper(() => autoSwitchMonitor.start())())
+  ipcMain.handle('autoSwitchStop', () => ipcErrorWrapper(() => autoSwitchMonitor.stop())())
 }

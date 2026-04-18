@@ -27,6 +27,7 @@ import OutboundModeSwitcher from '@renderer/components/sider/outbound-mode-switc
 import { useProfileConfig } from '@renderer/hooks/use-profile-config'
 import UpdaterButton from '@renderer/components/updater/updater-button'
 import ConfigViewer from '@renderer/components/sider/config-viewer'
+import { Zap } from 'lucide-react'
 
 interface AppSidebarProps {
   latest?: {
@@ -35,17 +36,22 @@ interface AppSidebarProps {
   }
 }
 
+const AutoSwitchIcon: React.FC<{ className?: string }> = ({ className }) => (
+  <Zap className={className} />
+)
+
 const navItems = [
   { key: 'main', path: '/home', icon: HomeIcon, i18nKey: 'sider.home' },
   { key: 'profile', path: '/profiles', icon: ProfileIcon, i18nKey: 'sider.profileManagement' },
   { key: 'proxy', path: '/proxies', icon: ProxiesIcon, i18nKey: 'sider.proxyGroup' },
   { key: 'connection', path: '/connections', icon: ConnectionsIcon, i18nKey: 'sider.connection' },
   { key: 'rule', path: '/rules', icon: RulesIcon, i18nKey: 'sider.rules' },
+  { key: 'auto-switch', path: '/auto-switch', icon: AutoSwitchIcon, i18nKey: 'sider.autoSwitch' },
   { key: 'log', path: '/logs', icon: LogsIcon, i18nKey: 'sider.logs' },
   { key: 'settings', path: '/settings', icon: SettingsIcon, i18nKey: 'common.settings' }
 ]
 
-const allowedWithoutProfiles = new Set(['main', 'profile', 'settings'])
+const allowedWithoutProfiles = new Set(['main', 'profile', 'settings', 'auto-switch'])
 
 const AppSidebar: React.FC<AppSidebarProps> = ({ latest }) => {
   const { t } = useTranslation()

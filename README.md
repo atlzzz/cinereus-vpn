@@ -1,4 +1,4 @@
-# Koala Clash
+# Cinereus VPN
 <p align="center">
   <img src="./resources/icon.png" alt="Clash" width="128" />
   <br>
@@ -29,7 +29,7 @@
 
 ### Tech Stack
 
-Koala Clash is built with Electron + React + TypeScript.
+Cinereus VPN is built with Electron + React + TypeScript.
 
 **Frontend:** React 19, shadcn/UI, Tailwind CSS, Monaco Editor
 
